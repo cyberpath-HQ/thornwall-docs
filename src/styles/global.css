@@ -1,0 +1,26 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@import "tailwindcss";
+
+@theme {
+  --color-thorn-ink: #17191C;
+  --color-thorn-paper: #F1F2F3;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply bg-thorn-paper text-thorn-ink dark:bg-thorn-ink dark:text-thorn-paper;
+  }
+
+  a {
+    @apply underline decoration-2 underline-offset-4;
+  }
+
+  a:hover {
+    @apply no-underline;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Thornwall API (bootstrap placeholder)",
+    "version": "0.1.0",
+    "description": "Bootstrap placeholder contract. The authoritative OpenAPI 3.1 document will be generated from Rust control-plane contracts and published by the documentation API pipeline."
+  },
+  "paths": {}
+}

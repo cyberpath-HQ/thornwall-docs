@@ -1,0 +1,78 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+// Shared static layout with SEO, GEO and brand metadata.
+import "../styles/global.css";
+import JsonLd from "../components/JsonLd.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const site = Astro.site ?? new URL("https://docs.thornwall.dev");
+const canonical = new URL(Astro.url.pathname, site).toString();
+const fullTitle = title.includes("Thornwall") ? title : `${title} | Thornwall Documentation`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: fullTitle,
+  description,
+  url: canonical,
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Thornwall Documentation",
+    url: site.toString(),
+  },
+};
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#17191C" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Thornwall Documentation" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/brand/logo-light.svg", site).toString()} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <JsonLd data={jsonLd} />
+  </head>
+  <body class="min-h-screen antialiased">
+    <header class="border-b-2 border-thorn-ink dark:border-thorn-paper">
+      <div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <a href="/" class="inline-flex no-underline" aria-label="Thornwall Documentation home">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/brand/logo-dark.svg" />
+            <img src="/brand/logo-light.svg" alt="Thornwall" width="180" height="45" />
+          </picture>
+        </a>
+        <nav aria-label="Primary" class="flex items-center gap-6 text-sm font-semibold">
+          <a href="/">Documentation</a>
+          <a href="/api-reference/">API reference</a>
+        </nav>
+      </div>
+    </header>
+    <main class="mx-auto max-w-5xl px-6 py-10">
+      <slot />
+    </main>
+    <footer class="border-t-2 border-thorn-ink dark:border-thorn-paper">
+      <div class="mx-auto flex max-w-5xl flex-col gap-2 px-6 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <p>Thornwall Documentation. Apache-2.0 licensed.</p>
+        <p>
+          <a href="https://github.com/cyberpath-hq/thornwall-docs">Source repository</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+// Static Scalar API reference page.
+// The Scalar standalone bundle and OpenAPI contract are served from local
+// static files so the page renders without a running backend.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="API Reference"
+  description="Static Scalar API reference for Thornwall OpenAPI 3.1 contracts, rendered offline from local static assets."
+>
+  <section class="space-y-4">
+    <p class="text-sm font-semibold uppercase tracking-widest">Static Scalar reference</p>
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Thornwall API Reference</h1>
+    <p class="max-w-3xl">
+      This page renders the published OpenAPI 3.1 contract with the pinned
+      Scalar reference bundle served from local static files. No backend
+      service is required. The bootstrap contract is a valid placeholder; the
+      generated contract is published by the API pipeline.
+    </p>
+    <p>
+      Contract file:
+      <a href="/openapi/thornwall-api-3.1.json">/openapi/thornwall-api-3.1.json</a>
+    </p>
+  </section>
+
+  <section class="mt-8 border-2 border-thorn-ink p-4 dark:border-thorn-paper" aria-label="Scalar API reference">
+    <noscript>
+      <p>
+        JavaScript is required to render the interactive Scalar reference. The
+        OpenAPI 3.1 contract is always available as a static JSON file from the
+        link above.
+      </p>
+    </noscript>
+    <script is:inline id="api-reference" data-url="/openapi/thornwall-api-3.1.json"></script>
+    <script is:inline src="/scalar/standalone.js"></script>
+  </section>
+</BaseLayout>

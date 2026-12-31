@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# Bump-only SemVer release manifest. Counters are monotonically increasing.
+schema = 1
+
+[[component]]
+id = "docs-site"
+kind = "static-site"
+path = "."
+version = "0.1.0"
+changelog = "CHANGELOG.md"
+tag_prefix = "alpha-"
+
+[[package]]
+name = "thornwall-docs"
+path = "package.json"
+version = "0.1.0"

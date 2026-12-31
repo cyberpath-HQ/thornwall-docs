@@ -1,0 +1,14 @@
+# Thornwall Documentation
+
+> Public Thornwall documentation, architecture guides and static API reference.
+
+## Primary pages
+
+- [Documentation home](https://docs.thornwall.dev/): overview of Thornwall documentation.
+- [API reference](https://docs.thornwall.dev/api-reference/): static Scalar reference pages.
+- [OpenAPI 3.1 specification](https://docs.thornwall.dev/openapi/thornwall-api-3.1.json): generated API contract.
+
+## Technical notes
+
+- The website is built as a static site with Astro and Tailwind CSS.
+- OpenAPI specifications are generated from Rust contracts and published by the documentation API pipeline.

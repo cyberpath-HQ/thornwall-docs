@@ -1,0 +1,11 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+// JSON-LD structured data component.
+interface Props {
+  data: Record<string, unknown>;
+}
+
+const { data } = Astro.props;
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(data)}></script>

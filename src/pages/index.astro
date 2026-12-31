@@ -1,0 +1,65 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+// Public documentation landing page (bootstrap placeholder).
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Thornwall Documentation"
+  description="Public Thornwall documentation: architecture, deployment, operations, modules, extensions and API reference."
+>
+  <section class="space-y-6">
+    <p class="text-sm font-semibold uppercase tracking-widest">Documentation</p>
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Thornwall Documentation</h1>
+    <p class="max-w-3xl text-lg">
+      Thornwall is a unified extended detection and response platform covering
+      SIEM correlation, endpoint detection and response, OT security,
+      cloud-native defense and AI runtime security across seven operational
+      domains.
+    </p>
+    <p class="max-w-3xl">
+      This site is the static public documentation home. The full content tree
+      for getting started, architecture, installation, operations, security,
+      all 43 modules, extension and SDK guides and runbooks is built as the
+      documentation milestones land.
+    </p>
+  </section>
+
+  <section class="mt-12 grid gap-6 sm:grid-cols-2" aria-label="Documentation entry points">
+    <article class="border-2 border-thorn-ink p-6 dark:border-thorn-paper">
+      <h2 class="text-xl font-bold">API reference</h2>
+      <p class="mt-2">
+        Static Scalar reference pages rendered from generated OpenAPI 3.1
+        contracts and available offline.
+      </p>
+      <p class="mt-4"><a href="/api-reference/">Open the API reference</a></p>
+    </article>
+    <article class="border-2 border-thorn-ink p-6 dark:border-thorn-paper">
+      <h2 class="text-xl font-bold">OpenAPI 3.1 contract</h2>
+      <p class="mt-2">
+        Machine-readable API contract published under
+        <code>/openapi/thornwall-api-3.1.json</code>. The current bootstrap
+        document is an empty valid placeholder replaced by generated contracts.
+      </p>
+      <p class="mt-4"><a href="/openapi/thornwall-api-3.1.json">View the contract</a></p>
+    </article>
+    <article class="border-2 border-thorn-ink p-6 dark:border-thorn-paper">
+      <h2 class="text-xl font-bold">Agent-readable summary</h2>
+      <p class="mt-2">
+        A concise agent navigation file is published at
+        <code>/llms.txt</code> alongside the documentation map.
+      </p>
+      <p class="mt-4"><a href="/llms.txt">Open llms.txt</a></p>
+    </article>
+    <article class="border-2 border-thorn-ink p-6 dark:border-thorn-paper">
+      <h2 class="text-xl font-bold">Documentation source</h2>
+      <p class="mt-2">
+        The public documentation repository is built with Astro and Tailwind CSS
+        as a static documentation site.
+      </p>
+      <p class="mt-4">
+        <a href="https://github.com/cyberpath-hq/thornwall-docs">thornwall-docs on GitHub</a>
+      </p>
+    </article>
+  </section>
+</BaseLayout>

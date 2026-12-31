@@ -1,0 +1,32 @@
+{
+  "name": "thornwall-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "license": "Apache-2.0",
+  "description": "Thornwall public documentation site and static Scalar OpenAPI reference pages.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "bun run scripts/build-openapi-docs.ts && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "bun test",
+    "lint:links": "bun run scripts/check-links.ts",
+    "lint:dash": "./scripts/lint-dash",
+    "lint:spdx": "./scripts/check-spdx",
+    "validate": "bun run test && bun run lint:links && bun run check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@scalar/api-reference": "1.89.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.5",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/bun": "1.5.0",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+node_modules/
+dist/
+.astro/
+public/scalar/standalone.js
+.DS_Store
+.env
+.env.*
